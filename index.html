@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://use.typekit.net/vmw2lih.css">
+  <title>Piano</title>
+  <style>
+    body {
+      background-color: red;
+      margin-top: 200px;
+      overflow: hidden;
+    }
+
+    .piano-keys {
+      display: flex;
+      justify-content: center;
+      background-color: #141414;
+      margin: 80px auto;
+      padding: 60px 20px 20px 20px;
+      position: relative;
+      width: 740px;
+      z-index: 5;
+    }
+
+    li {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      position: relative;
+      cursor: pointer;
+      font-family: "pf-pixelscript", sans-serif;
+      text-transform: uppercase;
+      font-size: 25px;
+    }
+
+    .piano-keys .white {
+      z-index: 1;
+      background-color: white;
+      border: 1px solid red;
+      height: 190px;
+      width: 50px;
+    }
+
+    .piano-keys .white:active,
+    .piano-keys .white.active {
+      background-color: red;
+    }
+
+    .piano-keys .black {
+      z-index: 2;
+      background-color: #000000;
+      border-radius: 0 0 4px 4px;
+      height: 110px;
+      width: 32px;
+      margin: 0 -16px;
+    }
+
+    .piano-keys .black:active,
+    .piano-keys .black.active {
+      background-color: yellow;
+    }
+
+    .piano-keys span {
+      color: red;
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .square {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      animation: popIn 0.25s ease-out forwards;
+    }
+
+    @keyframes popIn {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(10);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <ul class="piano-keys">
+    <li class="key white" data-key="a"><span>a</span></li>
+    <li class="key black" data-key="w"><span>w</span></li>
+    <li class="key white" data-key="s"><span>s</span></li>
+    <li class="key black" data-key="e"><span>e</span></li>
+    <li class="key white" data-key="d"><span>d</span></li>
+    <li class="key white" data-key="r"><span>r</span></li>
+    <li class="key black" data-key="f"><span>f</span></li>
+    <li class="key white" data-key="t"><span>t</span></li>
+    <li class="key black" data-key="g"><span>g</span></li>
+    <li class="key white" data-key="y"><span>y</span></li>
+    <li class="key black" data-key="h"><span>h</span></li>
+    <li class="key white" data-key="u"><span>u</span></li>
+    <li class="key white" data-key="j"><span>j</span></li>
+    <li class="key black" data-key="i"><span>i</span></li>
+    <li class="key white" data-key="k"><span>k</span></li>
+    <li class="key black" data-key="o"><span>o</span></li>
+    <li class="key white" data-key="l"><span>l</span></li>
+    <li class="key white" data-key="p"><span>p</span></li>
+    <li class="key black" data-key="z"><span>z</span></li>
+    <li class="key white" data-key="x"><span>x</span></li>
+    <li class="key black" data-key="c"><span>c</span></li>
+    <li class="key white" data-key="v"><span>v</span></li>
+    <li class="key black" data-key="b"><span>b</span></li>
+    <li class="key white" data-key="n"><span>n</span></li>
+  </ul>
+
+  <script>
+    const pianoKeys = document.querySelectorAll(".piano-keys .key");
+    let allKeys = [];
+
+    const colors = ["red", "blue", "yellow"];
+    const words = ["Splendor", "is", "fruit"]
+
+    const spawnSquares = () => {
+
+      for (let i = 0; i < 200; i++) {
+        const square = document.createElement("div");
+        square.classList.add("square");
+
+        const size = Math.floor(Math.random() * 9) + 15; 
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+
+        square.style.width = `${size}px`;
+        square.style.height = `${size}px`;
+        square.style.backgroundColor = randomColor;
+
+        
+        square.style.left = `${Math.random() * (window.innerWidth - size)}px`;
+        square.style.top = `${Math.random() * (window.innerHeight - size)}px`;
+
+        document.body.appendChild(square);
+      }
+    };
+
+    const playTune = (key) => {
+      const audio = new Audio(`notes/${key}.ogg`);
+      audio.play();
+
+      const clickedKey = document.querySelector(`[data-key="${key}"]`);
+      if (clickedKey) {
+        clickedKey.classList.add("active");
+        spawnSquares();
+
+        setTimeout(() => {
+          clickedKey.classList.remove("active");
+        }, 150);
+      }
+    };
+
+    pianoKeys.forEach(key => {
+      allKeys.push(key.dataset.key);
+      key.addEventListener("click", () => playTune(key.dataset.key));
+    });
+
+    const pressedKey = (e) => {
+      if (e.repeat) return;
+      const key = e.key.toLowerCase();
+      if (allKeys.includes(key)) {
+        playTune(key);
+      }
+    };
+
+    document.addEventListener("keydown", pressedKey);
+  </script>
+</body>
+</html>
