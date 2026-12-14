@@ -146,7 +146,7 @@
     };
 
     const playTune = (key) => {
-      const audio = new Audio(`notes/${key}.ogg`);
+      const audio = new Audio(`${key}.ogg`);
       audio.play();
 
       const clickedKey = document.querySelector(`[data-key="${key}"]`);
