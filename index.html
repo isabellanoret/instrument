@@ -121,7 +121,6 @@
     let allKeys = [];
 
     const colors = ["red", "blue", "yellow"];
-    const words = ["Splendor", "is", "fruit"]
 
     const spawnSquares = () => {
 
@@ -146,7 +145,7 @@
     };
 
     const playTune = (key) => {
-      const audio = new Audio(`${key}.ogg`);
+      const audio = new Audio(`${key}.mp3`);
       audio.play();
 
       const clickedKey = document.querySelector(`[data-key="${key}"]`);
